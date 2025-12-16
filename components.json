@@ -6,7 +6,7 @@
 	},
 	"aliases": {
 		"components": "$lib/shadcn",
-		"utils": "$lib/utils",
+		"utils": "$lib/shadcn/utils",
 		"ui": "$lib/shadcn/ui",
 		"hooks": "$lib/shadcn/hooks",
 		"lib": "$lib"

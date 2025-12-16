@@ -10,7 +10,7 @@ export default defineConfig({
     alias: {
       '@app': path.resolve(__dirname, 'app/src'),
       '@shared': path.resolve(__dirname, 'shared'),
-      $lib: path.resolve("./src/lib"),
+      $lib: path.resolve("./app/src/lib"),
     } // @server is not used in the browser bundle, so no alias here
   },
   build: {

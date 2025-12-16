@@ -1,0 +1,393 @@
+{
+  "cfg": {
+    "templateDir": "/home/antti/repos/tempstack/tests/test-templates",
+    "groupDirPrefix": ".",
+    "LITERAL_EXT": ".json",
+    "TEMPLATE_EXT": ".js",
+    "HIDDEN_DIR_PREFIX": ".",
+    "templatedir": ".templates",
+    "_": [
+      "report"
+    ],
+    "configs": [
+      "/home/antti/repos/tempstack/.tempstackrc"
+    ],
+    "config": "/home/antti/repos/tempstack/.tempstackrc"
+  },
+  "tree": {
+    "nodeType": "dir",
+    "name": "",
+    "localPath": [],
+    "fsPath": "/home/antti/repos/tempstack/tests/test-templates",
+    "dirType": "root",
+    "dirAnchor": [],
+    "children": {
+      "config": {
+        "nodeType": "dir",
+        "name": "config",
+        "localPath": [
+          "config"
+        ],
+        "fsPath": "/home/antti/repos/tempstack/tests/test-templates/config",
+        "dirType": "anchor-dir",
+        "dirAnchor": [
+          "config"
+        ],
+        "children": {
+          ".a": {
+            "nodeType": "dir",
+            "name": ".a",
+            "localPath": [
+              "config",
+              ".a"
+            ],
+            "fsPath": "/home/antti/repos/tempstack/tests/test-templates/config/.a",
+            "dirType": "group-dir",
+            "dirAnchor": [],
+            "children": {
+              "feature.json": {
+                "nodeType": "template-literal",
+                "name": "feature",
+                "localPath": [
+                  "config",
+                  ".a",
+                  "feature"
+                ],
+                "fsPath": "/home/antti/repos/tempstack/tests/test-templates/config/.a/feature.json",
+                "anchor": [
+                  "config"
+                ],
+                "content": {
+                  "from": "group-a"
+                }
+              }
+            }
+          },
+          ".b": {
+            "nodeType": "dir",
+            "name": ".b",
+            "localPath": [
+              "config",
+              ".b"
+            ],
+            "fsPath": "/home/antti/repos/tempstack/tests/test-templates/config/.b",
+            "dirType": "group-dir",
+            "dirAnchor": [],
+            "children": {
+              "feature.json": {
+                "nodeType": "template-literal",
+                "name": "feature",
+                "localPath": [
+                  "config",
+                  ".b",
+                  "feature"
+                ],
+                "fsPath": "/home/antti/repos/tempstack/tests/test-templates/config/.b/feature.json",
+                "anchor": [
+                  "config"
+                ],
+                "content": {
+                  "from": "group-b"
+                }
+              }
+            }
+          },
+          ".only": {
+            "nodeType": "dir",
+            "name": ".only",
+            "localPath": [
+              "config",
+              ".only"
+            ],
+            "fsPath": "/home/antti/repos/tempstack/tests/test-templates/config/.only",
+            "dirType": "group-dir",
+            "dirAnchor": [],
+            "children": {
+              "settings.json": {
+                "nodeType": "template-literal",
+                "name": "settings",
+                "localPath": [
+                  "config",
+                  ".only",
+                  "settings"
+                ],
+                "fsPath": "/home/antti/repos/tempstack/tests/test-templates/config/.only/settings.json",
+                "anchor": [
+                  "config"
+                ],
+                "content": {
+                  "mode": "only",
+                  "enabled": true
+                }
+              }
+            }
+          }
+        }
+      },
+      "site": {
+        "nodeType": "dir",
+        "name": "site",
+        "localPath": [
+          "site"
+        ],
+        "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site",
+        "dirType": "anchor-dir",
+        "dirAnchor": [
+          "site"
+        ],
+        "children": {
+          "hero": {
+            "nodeType": "dir",
+            "name": "hero",
+            "localPath": [
+              "site",
+              "hero"
+            ],
+            "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/hero",
+            "dirType": "anchor-dir",
+            "dirAnchor": [
+              "hero"
+            ],
+            "children": {
+              "heroTheme.js": {
+                "nodeType": "template-function",
+                "name": "heroTheme",
+                "localPath": [
+                  "site",
+                  "hero",
+                  "heroTheme"
+                ],
+                "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/hero/heroTheme.js",
+                "anchor": [
+                  "site",
+                  "hero"
+                ],
+                "content": "// tests/test-templates/site/hero/heroTheme.js\nmodule.exports = (args, ctx, { apply }) => {\n  return {\n    // ctx.anchor for this subtemplate is [\"site\",\"hero\"]\n    title: args.heroTitle || \"Hero From Template\",\n    theme: {\n      // OBJECT PATH inside this subtemplate's result: [\"theme\",\"color\"]\n      //\n      // For this subtemplate:\n      //   ctx.path = [\"site\",\"hero\"]\n      //   nodePath = [\"theme\",\"color\"]\n      //\n      // So slotPath = [\"theme\",\"color\"], and apply(\"colors::main\") will look under:\n      //   <templateDir> / site / hero / theme / color / .colors / main.*\n      color: apply(\"colors::main\")\n    }\n  };\n};\n",
+                "args": [
+                  "heroTitle"
+                ],
+                "usesApply": true
+              },
+              "theme": {
+                "nodeType": "dir",
+                "name": "theme",
+                "localPath": [
+                  "site",
+                  "hero",
+                  "theme"
+                ],
+                "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/hero/theme",
+                "dirType": "anchor-dir",
+                "dirAnchor": [
+                  "theme"
+                ],
+                "children": {
+                  "color": {
+                    "nodeType": "dir",
+                    "name": "color",
+                    "localPath": [
+                      "site",
+                      "hero",
+                      "theme",
+                      "color"
+                    ],
+                    "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/hero/theme/color",
+                    "dirType": "anchor-dir",
+                    "dirAnchor": [
+                      "color"
+                    ],
+                    "children": {
+                      ".colors": {
+                        "nodeType": "dir",
+                        "name": ".colors",
+                        "localPath": [
+                          "site",
+                          "hero",
+                          "theme",
+                          "color",
+                          ".colors"
+                        ],
+                        "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/hero/theme/color/.colors",
+                        "dirType": "group-dir",
+                        "dirAnchor": [],
+                        "children": {
+                          "main.json": {
+                            "nodeType": "template-literal",
+                            "name": "main",
+                            "localPath": [
+                              "site",
+                              "hero",
+                              "theme",
+                              "color",
+                              ".colors",
+                              "main"
+                            ],
+                            "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/hero/theme/color/.colors/main.json",
+                            "anchor": [
+                              "site",
+                              "hero",
+                              "theme",
+                              "color"
+                            ],
+                            "content": "gold"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "params.js": {
+            "nodeType": "template-function",
+            "name": "params",
+            "localPath": [
+              "site",
+              "params"
+            ],
+            "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/params.js",
+            "anchor": [
+              "site"
+            ],
+            "content": "// tests/test-templates/site/params.js\nmodule.exports = (args, ctx, tools) => {\n  return {\n      flags: {\n        env: args.env || \"dev\",\n        debug: Boolean(args.debug)\n      }\n    }\n};\n",
+            "args": [
+              "env",
+              "debug"
+            ],
+            "usesApply": false
+          },
+          "style": {
+            "nodeType": "dir",
+            "name": "style",
+            "localPath": [
+              "site",
+              "style"
+            ],
+            "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/style",
+            "dirType": "anchor-dir",
+            "dirAnchor": [
+              "style"
+            ],
+            "children": {
+              "color": {
+                "nodeType": "dir",
+                "name": "color",
+                "localPath": [
+                  "site",
+                  "style",
+                  "color"
+                ],
+                "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/style/color",
+                "dirType": "anchor-dir",
+                "dirAnchor": [
+                  "color"
+                ],
+                "children": {
+                  "primary.json": {
+                    "nodeType": "template-literal",
+                    "name": "primary",
+                    "localPath": [
+                      "site",
+                      "style",
+                      "color",
+                      "primary"
+                    ],
+                    "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/style/color/primary.json",
+                    "anchor": [
+                      "site",
+                      "style",
+                      "color"
+                    ],
+                    "content": "red"
+                  }
+                }
+              },
+              "darkColor": {
+                "nodeType": "dir",
+                "name": "darkColor",
+                "localPath": [
+                  "site",
+                  "style",
+                  "darkColor"
+                ],
+                "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/style/darkColor",
+                "dirType": "anchor-dir",
+                "dirAnchor": [
+                  "darkColor"
+                ],
+                "children": {
+                  ".dark": {
+                    "nodeType": "dir",
+                    "name": ".dark",
+                    "localPath": [
+                      "site",
+                      "style",
+                      "darkColor",
+                      ".dark"
+                    ],
+                    "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/style/darkColor/.dark",
+                    "dirType": "group-dir",
+                    "dirAnchor": [],
+                    "children": {
+                      "primary.json": {
+                        "nodeType": "template-literal",
+                        "name": "primary",
+                        "localPath": [
+                          "site",
+                          "style",
+                          "darkColor",
+                          ".dark",
+                          "primary"
+                        ],
+                        "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/style/darkColor/.dark/primary.json",
+                        "anchor": [
+                          "site",
+                          "style",
+                          "darkColor"
+                        ],
+                        "content": "darkred"
+                      }
+                    }
+                  }
+                }
+              },
+              "layout.json": {
+                "nodeType": "template-literal",
+                "name": "layout",
+                "localPath": [
+                  "site",
+                  "style",
+                  "layout"
+                ],
+                "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site/style/layout.json",
+                "anchor": [
+                  "site",
+                  "style"
+                ],
+                "content": {
+                  "layout": "compact"
+                }
+              }
+            }
+          }
+        }
+      },
+      "site.js": {
+        "nodeType": "template-function",
+        "name": "site",
+        "localPath": [
+          "site"
+        ],
+        "fsPath": "/home/antti/repos/tempstack/tests/test-templates/site.js",
+        "anchor": [],
+        "content": "// tests/test-templates/site.js\nmodule.exports = (args, ctx, { apply }) => {\n  return {\n    site: {\n      title: args.title || \"Site Title From Template\",\n\n      style: {\n        // OBJECT PATH: [\"site\",\"style\",\"color\"]\n        // => lookup under: <templateDir>/site/style/color/primary.*\n        color: apply(\"primary\"),\n\n        // OBJECT PATH: [\"site\",\"style\",\"darkColor\"]\n        // => lookup under: <templateDir>/site/style/darkColor/.dark/primary.*\n        darkColor: apply(\"dark::primary\")\n      },\n\n      // OBJECT PATH: [\"site\",\"hero\"]\n      // => lookup under: <templateDir>/site/hero/heroTheme.*\n      hero: apply(\"heroTheme\", { heroTitle: args.heroTitle })\n    }\n  };\n};\n",
+        "args": [
+          "title",
+          "heroTitle"
+        ],
+        "usesApply": true
+      }
+    }
+  }
+}

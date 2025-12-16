@@ -18,7 +18,9 @@
       "@app/*": ["app/src/*"],
       "@server/*": ["server/src/*"],
       "@shared/*": ["shared/*"],
-      "$lib": ["app/src/lib", "app/src/lib/*"]
+
+      "$lib": ["./app/src/lib"],
+      "$lib/*": ["./app/src/lib/*"]
     }
   },
   "include": [
