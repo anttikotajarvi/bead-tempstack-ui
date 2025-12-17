@@ -186,7 +186,7 @@
             ? "tt-function-color"
             : "tt-literal-color",
       ]}>
-        {node.name}
+        {node.name == "" ? "n/a" : node.name}
       </span>
     </div>
     <Badge
@@ -206,12 +206,13 @@
         ? dirTypeDisplayName(node.dirType)
         : nodeTypeDisplayName(node.nodeType)}
     </Badge>
-
+      {#if node.nodeType !== "dir"}
       <div class="ml-auto">
         <Button onclick={onQueuePush} size="sm" variant="ghost">
           <ListPlus />Add
         </Button>
       </div>
+      {/if}
 
   </Item.Title>
 

@@ -1,0 +1,15 @@
+{
+  "site": {
+    "title": "hello",
+    "style": {
+      "color": "red",
+      "darkColor": "darkred"
+    },
+    "hero": {
+      "title": "world",
+      "theme": {
+        "color": "gold"
+      }
+    }
+  }
+}

@@ -9,7 +9,7 @@
     "build:server": "tsc -p tsconfig.server.json",
     "build": "npm run build:app && npm run build:server",
     "start": "vite preview --host 0.0.0.0 --port 4174",
-    "server": "node dist/server/index.js",
+    "server": "node dist/server/src/index.js",
     "dev:server": "tsx server/src/index.ts",
     "dev:all": "concurrently \"npm run dev\" \"npm run dev:server\""
   },
@@ -20,6 +20,7 @@
     "@tailwindcss/vite": "^4.1.17",
     "@tsconfig/svelte": "^5.0.6",
     "@types/node": "^24.10.1",
+    "@types/rc": "^1.2.4",
     "@types/ws": "^8.18.1",
     "bits-ui": "^2.14.4",
     "clsx": "^2.1.1",
@@ -35,6 +36,7 @@
   "dependencies": {
     "highlight.js": "^11.11.1",
     "lucide-svelte": "^0.561.0",
+    "rc": "^1.2.8",
     "svelte-jsoneditor": "^3.11.0",
     "tempstack": "github:anttikotajarvi/tempstack",
     "ws": "^8.18.3"

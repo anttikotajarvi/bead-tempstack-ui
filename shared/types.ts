@@ -3,7 +3,15 @@ import { TemplateTreeRep } from "tempstack/types/report";
 export type ServerEvent = {
   type: "template-report";
   data: TemplateTreeRep;
-};
+} |
+{
+    type: "render-complete";
+    data: {
+        name: string;
+        success: boolean;
+        output: JsonObject | null;
+    };
+}
 
 export type ClientCmd =
   | {

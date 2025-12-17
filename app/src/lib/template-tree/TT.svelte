@@ -94,6 +94,7 @@
     padding-left: 1em;
     font-family: monospace;
     font-size: large;
+    width: min-content;
   }
 
   .tt-dir > details > summary {
