@@ -8,11 +8,7 @@
   import { Separator } from "$lib/shadcn/ui/separator";
   import { nodeTypeDisplayName } from "./util";
   import { SvelteMap } from "svelte/reactivity";
-  import {
-    JSONEditor,
-    type Content,
-    Mode,
-  } from "svelte-jsoneditor";
+  import { JSONEditor, type Content, Mode } from "svelte-jsoneditor";
   import {
     ArrowDown,
     ArrowUp,
@@ -25,13 +21,16 @@
   import RenameInput from "../generic/RenameInput.svelte";
   import * as Card from "$lib/shadcn/ui/card";
   import type { RenderOperation } from "@shared/types";
+  import UnstyledButton from "../generic/UnstyledButton.svelte";
   type QueueItem = TTLiteralLog | TTFunctionLog;
 
   let {
     items = $bindable(new SvelteMap<string, QueueItem>()),
+    select,
     onSubmit,
   }: {
     items: SvelteMap<string, QueueItem>;
+    select: (itemName: string) => void;
     onSubmit?: (op: RenderOperation) => void;
   } = $props();
 
@@ -182,99 +181,99 @@
   let opName = $state<string>(opNameFromTime());
 </script>
 
-<Card.Root class="space-y-4 p-4 max-w-[1000px]">
-  <!-- Header + controls -->
-  <Card.Header>
-    <Card.Title>Render Queue</Card.Title>
+<!-- Header + controls -->
+<Card.Header>
+  <Card.Title>Render Queue</Card.Title>
+  <div class="flex flex-col">
+    <span class="flex items-center gap-2">
+      <FilePenLine size={16} />
+      <RenameInput
+        bind:value={opName}
+        validate={(str) => {
+          // Is valid filename
+          return !/[\/\\?%*:|"<>]/.test(str) && str.length > 0;
+        }}
+        class="text-lg font-semibold leading-tight"
+      />
+    </span>
+    <p class="text-xs text-muted-foreground">Operation name</p>
+  </div>
+</Card.Header>
+
+<Separator class="m-0" />
+<!-- Queue -->
+<Card.Content class="">
+  <div class="flex items-center justify-between gap-2">
     <div class="flex flex-col">
-      <span class="flex items-center gap-2">
-        <FilePenLine size={16} />
-        <RenameInput
-          bind:value={opName}
-          validate={(str) => {
-            // Is valid filename
-            return !/[\/\\?%*:|"<>]/.test(str) && str.length > 0;
-          }}
-          class="text-lg font-semibold leading-tight"
-        />
-      </span>
-      <p class="text-xs text-muted-foreground">Operation name</p>
-
+      <h3
+        class="text-xs font-semibold tracking-wide uppercase text-muted-foreground"
+      >
+        Templates
+      </h3>
+      <p class="text-[11px] text-muted-foreground">
+        {#if order.length === 0}
+          No templates in queue.
+        {:else}
+          {order.length} template{order.length === 1 ? "" : "s"} in queue.
+        {/if}
+      </p>
     </div>
+    <span>
+      <Button
+        size="sm"
+        variant="outline"
+        onclick={clearQueue}
+        disabled={order.length === 0}
+      >
+        Clear
+      </Button>
+      <Button size="sm" onclick={handleSubmit} disabled={order.length === 0}>
+        Render
+      </Button>
+    </span>
+  </div>
+  <div
+    class="block bg-card p-3 shadow-sm space-y-2 max-h-[220px] overflow-y-auto"
+  >
+    {#if order.length === 0}
+      <p class="text-xs text-muted-foreground italic">
+        Add template functions or literals from the tree to see them here.
+      </p>
+    {:else}
+      <ul class="flex flex-col gap-2">
+        {#each order as id, index (index)}
+          {@const item = items.get(id)!}
+          <li>
+            <Item.Title class="flex items-center justify-between gap-2">
+              <span class="flex flex-col">
+                <!-- Move up -->
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  class="p-0 h-min"
+                  onclick={() => moveItem(index, -1)}
+                  disabled={index === 0}
+                  aria-label="Move up"
+                >
+                  <ArrowUp size={16} />
+                </Button>
 
-
-  </Card.Header>
-
-  <Separator class="m-0" />
-  <!-- Queue -->
-  <Card.Content class="space-y-3">
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex flex-col">
-        <h3
-          class="text-xs font-semibold tracking-wide uppercase text-muted-foreground"
-        >
-          Templates
-        </h3>
-        <p class="text-[11px] text-muted-foreground">
-          {#if order.length === 0}
-            No templates in queue.
-          {:else}
-            {order.length} template{order.length === 1 ? "" : "s"} in queue.
-          {/if}
-        </p>
-      </div>
-      <span>
-        <Button
-          size="sm"
-          variant="outline"
-          onclick={clearQueue}
-          disabled={order.length === 0}
-        >
-          Clear
-        </Button>
-        <Button size="sm" onclick={handleSubmit} disabled={order.length === 0}>
-          Render
-        </Button>
-      </span>
-    </div>
-    <div
-      class="block bg-card p-3 shadow-sm space-y-2 max-h-[220px] overflow-y-auto"
-    >
-      {#if order.length === 0}
-        <p class="text-xs text-muted-foreground italic">
-          Add template functions or literals from the tree to see them here.
-        </p>
-      {:else}
-        <ul class="flex flex-col gap-2">
-          {#each order as id, index (index)}
-            {@const item = items.get(id)!}
-            <li>
-              <Item.Title class="flex items-center justify-between gap-2">
-                <span class="flex flex-col">
-                  <!-- Move up -->
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    class="p-0 h-min"
-                    onclick={() => moveItem(index, -1)}
-                    disabled={index === 0}
-                    aria-label="Move up"
-                  >
-                    <ArrowUp size={16} />
-                  </Button>
-
-                  <!-- Move down -->
-                  <Button
-                    size="icon"
-                    variant="ghost"
-                    class="p-0 h-min"
-                    onclick={() => moveItem(index, 1)}
-                    disabled={index === order.length - 1}
-                    aria-label="Move down"
-                  >
-                    <ArrowDown size={16} />
-                  </Button>
-                </span>
+                <!-- Move down -->
+                <Button
+                  size="icon"
+                  variant="ghost"
+                  class="p-0 h-min"
+                  onclick={() => moveItem(index, 1)}
+                  disabled={index === order.length - 1}
+                  aria-label="Move down"
+                >
+                  <ArrowDown size={16} />
+                </Button>
+              </span>
+              <UnstyledButton
+                onclick={() => select(id)}
+                class="flex flex-1 gap-2"
+              >
                 <div class="min-w-0 flex-1">
                   <div class="flex items-center gap-2">
                     <span class="text-xs text-muted-foreground font-mono">
@@ -306,72 +305,72 @@
                     {item.localPath.join("/")}
                   </div>
                 </div>
+              </UnstyledButton>
 
-                <!-- Remove -->
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  class="h-7 w-7 text-muted-foreground hover:text-destructive"
-                  onclick={() => removeAt(index)}
-                  aria-label="Remove from queue"
-                >
-                  ✕
-                </Button>
-              </Item.Title>
+              <!-- Remove -->
+              <Button
+                size="icon"
+                variant="ghost"
+                class="h-7 w-7 text-muted-foreground hover:text-destructive"
+                onclick={() => removeAt(index)}
+                aria-label="Remove from queue"
+              >
+                ✕
+              </Button>
+            </Item.Title>
 
-              {#if index < order.length - 1}
-                <Separator class="my-1" />
-              {/if}
-            </li>
-          {/each}
-        </ul>
-      {/if}
+            {#if index < order.length - 1}
+              <Separator class="my-1" />
+            {/if}
+          </li>
+        {/each}
+      </ul>
+    {/if}
+  </div>
+</Card.Content>
+<!-- Arguments editor -->
+<Card.Content class="space-y-3">
+  <div class="flex items-center justify-between gap-2">
+    <div class="flex flex-col">
+      <h3
+        class="text-xs font-semibold tracking-wide uppercase text-muted-foreground"
+      >
+        Arguments
+      </h3>
+      <p class="text-[11px] text-muted-foreground">
+        Argument object passed into function templates
+      </p>
     </div>
-  </Card.Content>
-  <!-- Arguments editor -->
-  <Card.Content class="space-y-3">
-    <div class="flex items-center justify-between gap-2">
-      <div class="flex flex-col">
-        <h3
-          class="text-xs font-semibold tracking-wide uppercase text-muted-foreground"
-        >
-          Arguments
-        </h3>
-        <p class="text-[11px] text-muted-foreground">
-          Argument object passed into function templates
-        </p>
-      </div>
-      <span>
-        <Button
-          variant="primary"
-          disabled={editorMode == "tree"}
-          onclick={() => (editorMode = "tree")}><ListTree /> Tree</Button
-        >
-        <Button
-          variant="primary"
-          disabled={editorMode == "text"}
-          onclick={() => (editorMode = "text")}><Braces />Text</Button
-        >
-        <Button size="sm" variant="outline" onclick={addParamRow}>
-          <Plus /> Add parameter
-        </Button>
-      </span>
-    </div>
-    <div class="space-y-2 jse-theme-dark">
-      <JSONEditor
-        onChangeMode={(mode) => {
-          if (mode == "tree") {
-            args = { json: argsOut };
-          } else {
-            args = { text: JSON.stringify(argsOut) };
-          }
-        }}
-        mode={editorMode as Mode}
-        bind:content={args}
-        navigationBar={false}
-        mainMenuBar={false}
-        onError={(error) => console.log(error)}
-      />
-    </div>
-  </Card.Content>
-</Card.Root>
+    <span>
+      <Button
+        variant="primary"
+        disabled={editorMode == "tree"}
+        onclick={() => (editorMode = "tree")}><ListTree /> Tree</Button
+      >
+      <Button
+        variant="primary"
+        disabled={editorMode == "text"}
+        onclick={() => (editorMode = "text")}><Braces />Text</Button
+      >
+      <Button size="sm" variant="outline" onclick={addParamRow}>
+        <Plus /> Add parameter
+      </Button>
+    </span>
+  </div>
+  <div class="space-y-2 jse-theme-dark">
+    <JSONEditor
+      onChangeMode={(mode) => {
+        if (mode == "tree") {
+          args = { json: argsOut };
+        } else {
+          args = { text: JSON.stringify(argsOut) };
+        }
+      }}
+      mode={editorMode as Mode}
+      bind:content={args}
+      navigationBar={false}
+      mainMenuBar={false}
+      onError={(error) => console.log(error)}
+    />
+  </div>
+</Card.Content>

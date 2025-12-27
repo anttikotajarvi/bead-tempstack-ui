@@ -9,11 +9,12 @@
   import { Badge } from "../shadcn/ui/badge";
   import UnstyledButton from "../generic/UnstyledButton.svelte";
   import { Button } from "../shadcn/ui/button";
+  import TemplateBadge from "../TemplateBadge.svelte";
 
   let {
     tree,
     onNodeClick,
-    onQueuePush
+    onQueuePush,
   }: {
     tree: TemplateTreeRep;
     onNodeClick: (node: TTNode) => void;
@@ -28,10 +29,11 @@
 {#snippet ttFunction(log: TTFunctionLog)}
   <li class="tt-template tt-function">
     <Button variant="ghost" class="p-1" onclick={() => onQueuePush(log)}>
-      +</Button>
+      +</Button
+    >
     <UnstyledButton onclick={() => handleNodeClick(log)}>
       <span>{log.name}</span>
-      <Badge variant="primary">Function</Badge>
+      <TemplateBadge type="template-function" variant="default" short={true} />
     </UnstyledButton>
   </li>
 {/snippet}
@@ -39,10 +41,11 @@
 {#snippet ttLiteral(log: TTLiteralLog)}
   <li class="tt-template tt-literal">
     <Button variant="ghost" class="p-1" onclick={() => onQueuePush(log)}>
-      +</Button>
+      +</Button
+    >
     <UnstyledButton onclick={() => handleNodeClick(log)}>
       <span>{log.name}</span>
-      <Badge variant="secondary">Literal</Badge>
+      <TemplateBadge type="template-literal" variant="default" short={true} />
     </UnstyledButton>
   </li>
 {/snippet}
@@ -94,7 +97,7 @@
     padding-left: 1em;
     font-family: monospace;
     font-size: large;
-    width: min-content;
+    width: max-content;
   }
 
   .tt-dir > details > summary {
@@ -110,13 +113,21 @@
   .anchor-dir > * > summary {
     color: var(--accent-foreground);
     font-weight: bold;
-    color: var(--color-tt-dir);
+    color: var(--color-tt-anchor);
   }
 
-  .group-dir > * > summary,
+  .group-dir > * > summary {
+    font-weight: 600;
+    color: var(--color-tt-group);
+  }
   .hidden-dir > * > summary {
     font-weight: 100;
-    color: var(--color-tt-group);
+    color: var(--color-tt-hidden);
+  }
+
+  .array-dir > * > summary {
+    font-weight: 100;
+    color: var(--color-tt-array);
   }
 
   .tt-template {

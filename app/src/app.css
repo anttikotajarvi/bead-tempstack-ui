@@ -126,7 +126,12 @@
   --color-tt-function: var(--color-orange-500);
   --color-tt-literal: var(--color-cyan-500);
   --color-tt-dir: var(--color-indigo-500);
+  /* dir types */
+  --color-tt-root: var(--color-slate-800);
+  --color-tt-anchor: var(--color-violet-500);
+  --color-tt-array: var(--color-sky-200);
   --color-tt-group: var(--color-neutral-500);
+  --color-tt-hidden: var(--color-zinc-400);
 }
 .tt-function-color {
   color: var(--color-tt-function);
