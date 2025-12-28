@@ -13,26 +13,33 @@
 
   let {
     tree,
-    onNodeClick,
+    selectedNode = $bindable(null),
     onQueuePush,
   }: {
     tree: TemplateTreeRep;
-    onNodeClick: (node: TTNode) => void;
+    selectedNode: TTNode | null;
     onQueuePush: (node: TTLiteralLog | TTFunctionLog) => void;
   } = $props();
 
   function handleNodeClick(node: TTNode) {
-    onNodeClick(node);
+    selectedNode = node;
   }
 </script>
 
+{#snippet nodeName(node: TTNode)}
+  {#if node.fsPath == selectedNode?.fsPath}
+    <u>{node.name}</u>
+  {:else}
+    {node.name}
+  {/if}
+{/snippet}
 {#snippet ttFunction(log: TTFunctionLog)}
   <li class="tt-template tt-function">
     <Button variant="ghost" class="p-1" onclick={() => onQueuePush(log)}>
       +</Button
     >
     <UnstyledButton onclick={() => handleNodeClick(log)}>
-      <span>{log.name}</span>
+      <span>{@render nodeName(log)}</span>
       <TemplateBadge type="template-function" variant="default" short={true} />
     </UnstyledButton>
   </li>
@@ -44,7 +51,7 @@
       +</Button
     >
     <UnstyledButton onclick={() => handleNodeClick(log)}>
-      <span>{log.name}</span>
+      <span>{@render nodeName(log)}</span>
       <TemplateBadge type="template-literal" variant="default" short={true} />
     </UnstyledButton>
   </li>
@@ -55,7 +62,7 @@
     <details open>
       <summary>
         <UnstyledButton onclick={() => handleNodeClick(dir)}>
-          <span>{dir.name}</span>
+          <span>{@render nodeName(dir)}</span>
         </UnstyledButton>
       </summary>
 

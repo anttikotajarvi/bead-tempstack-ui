@@ -60,9 +60,10 @@
   );
 
   import { ScrollArea } from "$lib/shadcn/ui/scroll-area";
+  import Separator from "./lib/shadcn/ui/separator/separator.svelte";
 </script>
 
-<header class="p-4">
+<header class="header">
   <Item.Root>
     <Item.Header class="flex flex-row">
       <Badge variant="info">
@@ -106,31 +107,37 @@
     </Item.Header>
   </Item.Root>
 </header>
-
-<main class="page p-4">
-  <div class="flex items-start gap-4">
+<main class="page p-4 pt-0">
+  <div class="h-full flex items-start gap-4">
     <!-- Left: tree + queue (wrap if no room) -->
-    <div class="flex flex-wrap items-start gap-4 flex-1 min-w-0">
+    <div class="h-full flex flex-wrap items-start gap-4 flex-1 min-w-0">
       <!-- Template tree (scrolls) -->
-      <Card.Root class="border-border rounded-md">
-        <Card.Header class="flex items-center justify-between gap-2">
+      <Card.Root
+        class="h-full border-border rounded-md flex flex-col w-fit min-w-60 bg-sidebar pb-0"
+      >
+        <Card.Header>
           <Card.Title class="flex items-center gap-2">
             <span>Template tree</span>
             <Button
+              class="h-[16px]"
               variant="ghost"
               onclick={() => socket?.send({ type: "request-template-report" })}
             >
               <RefreshCcw />
             </Button>
           </Card.Title>
+          <p class="text-xs text-muted-foreground">
+            {report?.cfg.templateDir ?? "no report loaded"}
+          </p>
         </Card.Header>
 
         {#if report !== null}
-          <Card.Content class="p-0">
-            <ScrollArea class="h-[70vh] w-fit max-w-[70vw]">
+          <Card.Content class="p-0 flex-1 min-h-0 w-full">
+            <Separator orientation="horizontal" />
+            <ScrollArea class="h-full w-fit max-w-[70vw] pr-4">
               <TT
                 tree={report}
-                onNodeClick={(node) => (selectedNode = node)}
+                bind:selectedNode
                 onQueuePush={(node) =>
                   renderItems.set(node.localPath.join("/"), node)}
               />
@@ -138,7 +145,21 @@
           </Card.Content>
         {/if}
       </Card.Root>
-
+      <!-- Node viewer -->
+      <Card.Root class="border-border rounded-md w-fittop-4 self-start">
+        <Card.Content class="w-fit">
+          {#if selectedNode}
+            <NodeViewer
+              node={selectedNode}
+              onQueuePush={() =>
+                renderItems.set(
+                  selectedNode!.localPath.join("/"),
+                  selectedNode as TTLiteralLog | TTFunctionLog
+                )}
+            />
+          {/if}
+        </Card.Content>
+      </Card.Root>
       <!-- Render queue -->
       <Card.Root class="border-border rounded-md p-4">
         <RenderQueue
@@ -152,23 +173,17 @@
         />
       </Card.Root>
     </div>
-
-    <!-- Right: node viewer (hug + sticky) -->
-    <Card.Root
-      class="border-border rounded-md w-fit ml-auto sticky top-4 self-start"
-    >
-      <Card.Content class="w-fit">
-        {#if selectedNode}
-          <NodeViewer
-            node={selectedNode}
-            onQueuePush={() =>
-              renderItems.set(
-                selectedNode!.localPath.join("/"),
-                selectedNode as TTLiteralLog | TTFunctionLog
-              )}
-          />
-        {/if}
-      </Card.Content>
-    </Card.Root>
   </div>
 </main>
+
+<style>
+  :root {
+    --header-height: 66px;
+  }
+  .header {
+    height: var(--header-height);
+  }
+  .page {
+    height: calc(100vh - var(--header-height));
+  }
+</style>
